@@ -1,0 +1,183 @@
+:root {
+  --bg: #F2F4F8;
+  --surface: #FFFFFF;
+  --line: #E1E5EE;
+  --text: #1B2333;
+  --text-2: #56627A;
+  --text-3: #8791A6;
+  --accent: #2F5BEA;
+  --applied: #2F5BEA;   --applied-bg: #E8EEFD;
+  --interview: #B26B00; --interview-bg: #FDF0D8;
+  --offer: #16805F;     --offer-bg: #DDF3EA;
+  --rejected: #B93A31;  --rejected-bg: #FBE6E4;
+}
+* { box-sizing: border-box; }
+::selection { background: #FFCF4D; color: #1B2333; }
+button, a, select { cursor: pointer; }
+body {
+  margin: 0;
+  padding: 24px 24px 64px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, .arch .count { font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif; font-weight: 600; margin: 0; }
+
+/* Frame is invisible in Classic so cards sit directly on the light background */
+.frame { max-width: 1120px; margin: 0 auto; }
+
+/* Header */
+.header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 0 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif; font-weight: 600; font-size: 1.125rem; color: var(--text); }
+.logo { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.logo svg path { stroke: #FFFFFF; }
+.header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.user-email { color: var(--text-2); font-size: 0.875rem; }
+
+/* Buttons */
+.btn { display: inline-block; text-decoration: none; font-family: inherit; font-size: 0.875rem; font-weight: 500; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; transition: background 0.15s ease; }
+.btn:hover { background: #F8F9FC; }
+.btn-main { background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 600; }
+.btn-main:hover { background: #2349C4; }
+.btn-wide { width: 100%; height: 44px; font-size: 0.9375rem; }
+.btn-small { padding: 6px 10px; font-size: 0.8125rem; }
+.btn-danger { border-color: transparent; background: transparent; color: var(--text-3); }
+.btn-danger:hover { color: var(--rejected); background: var(--rejected-bg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.content { padding: 0; }
+
+/* Top: heading + weekly chart */
+.top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: stretch; margin-bottom: 24px; }
+h1 { font-size: 2.25rem; line-height: 1.15; }
+.summary { font-size: 1rem; color: var(--text-2); margin: 8px 0 16px; max-width: 34em; }
+.facts { display: flex; gap: 10px; flex-wrap: wrap; }
+.fact { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 4px 12px; font-weight: 500; font-size: 0.875rem; color: var(--text-2); }
+.fact.alert { background: var(--interview-bg); color: var(--interview); border-color: var(--interview-bg); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+.card h2 { font-size: 1.125rem; margin-bottom: 16px; }
+
+.chart { display: flex; align-items: flex-end; gap: 8px; height: 112px; }
+.chart .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.chart .col-num { font-size: 0.75rem; color: var(--text-2); margin-bottom: 4px; }
+.chart .col-bar { width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 4px; transition: height 0.3s ease; }
+.chart .col-bar.zero { background: var(--line); }
+.chart-axis { display: flex; justify-content: space-between; color: var(--text-3); font-size: 0.75rem; margin-top: 8px; }
+
+/* Stage cards: flat white cards with a thin colored left border and a small colored dot */
+.arches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+.arch { width: 100%; font-family: inherit; color: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-left-width: 4px; border-radius: 12px; padding: 16px 20px; text-align: left; display: flex; flex-direction: column; align-items: flex-start; transition: border-color 0.15s ease; }
+.arch:hover { background: #F8F9FC; }
+.arch.arch-selected { border: 2px solid var(--accent); border-left-width: 4px; }
+.arch.c-Applied { background: var(--surface); border-left-color: var(--applied); }
+.arch.c-Interview { background: var(--surface); border-left-color: var(--interview); }
+.arch.c-Offer { background: var(--surface); border-left-color: var(--offer); }
+.arch.c-Rejected { background: var(--surface); border-left-color: var(--rejected); }
+.arch .count { font-size: 1.75rem; line-height: 1.1; color: var(--text); }
+.arch .name { font-size: 0.875rem; color: var(--text-2); margin-top: 4px; display: flex; align-items: center; gap: 8px; }
+.arch .name::before { content: ""; width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.arch.c-Applied .name::before { background: var(--applied); }
+.arch.c-Interview .name::before { background: var(--interview); }
+.arch.c-Offer .name::before { background: var(--offer); }
+.arch.c-Rejected .name::before { background: var(--rejected); }
+.arch svg { display: none; }
+
+.bar { display: flex; gap: 4px; height: 16px; margin-bottom: 24px; border-radius: 8px; overflow: hidden; background: var(--line); }
+.bar div { height: 100%; border-radius: 4px; transition: width 0.3s ease; }
+.bar .c-Applied { background: var(--applied); }
+.bar .c-Interview { background: var(--interview); }
+.bar .c-Offer { background: var(--offer); }
+.bar .c-Rejected { background: var(--rejected); }
+
+/* Form + table */
+.layout { display: grid; grid-template-columns: 296px 1fr; gap: 24px; align-items: start; }
+label { display: block; font-size: 0.875rem; color: var(--text-2); margin: 14px 0 4px; }
+.optional { color: var(--text-3); }
+input, select, textarea { width: 100%; height: 40px; padding: 0 12px; font-size: 0.9375rem; font-family: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); }
+textarea { height: 84px; padding: 10px 12px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: var(--text-3); }
+.form-actions { display: grid; gap: 10px; margin-top: 20px; }
+.form-error { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--rejected-bg); color: var(--rejected); font-weight: 500; font-size: 0.875rem; display: none; }
+
+.filters { display: flex; gap: 12px; margin-bottom: 16px; }
+.filters input { flex: 2; }
+.filters select { flex: 1; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th { text-align: left; font-size: 0.875rem; color: var(--text-3); font-weight: 500; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr:hover { background: #F8F9FC; }
+tbody tr:last-child td { border-bottom: none; }
+.who { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.who a { color: var(--text); text-decoration: none; }
+.who a:hover { color: var(--accent); text-decoration: underline; }
+.avatar { width: 36px; height: 36px; border-radius: 18px; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.9375rem; }
+.avatar.c-Applied { background: var(--applied-bg); color: var(--applied); }
+.avatar.c-Interview { background: var(--interview-bg); color: var(--interview); }
+.avatar.c-Offer { background: var(--offer-bg); color: var(--offer); }
+.avatar.c-Rejected { background: var(--rejected-bg); color: var(--rejected); }
+.note { color: var(--text-3); font-size: 0.8125rem; margin-top: 2px; }
+.muted { color: var(--text-2); }
+.status-select { width: auto; height: 32px; padding: 0 12px; border: none; border-radius: 16px; font-weight: 500; font-size: 0.875rem; cursor: pointer; }
+.s-Applied { background: var(--applied-bg); color: var(--applied); }
+.s-Interview { background: var(--interview-bg); color: var(--interview); }
+.s-Offer { background: var(--offer-bg); color: var(--offer); }
+.s-Rejected { background: var(--rejected-bg); color: var(--rejected); }
+.badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.badge.overdue { background: var(--rejected-bg); color: var(--rejected); }
+.badge.today { background: var(--interview-bg); color: var(--interview); }
+.actions { display: flex; gap: 6px; }
+.empty { padding: 32px 12px; color: var(--text-2); }
+
+/* Friendly empty state */
+.friendly-empty { text-align: center; padding: 36px 16px; }
+.friendly-empty h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.friendly-empty p { color: var(--text-2); margin: 0 0 14px; }
+.friendly-squiggle { margin-bottom: 18px; }
+.friendly-squiggle svg path { stroke: var(--accent); }
+
+/* Row flash on status change */
+@keyframes flashApplied { from { background-color: var(--applied-bg); } to { background-color: transparent; } }
+@keyframes flashInterview { from { background-color: var(--interview-bg); } to { background-color: transparent; } }
+@keyframes flashOffer { from { background-color: var(--offer-bg); } to { background-color: transparent; } }
+@keyframes flashRejected { from { background-color: var(--rejected-bg); } to { background-color: transparent; } }
+.row-flash-Applied { animation: flashApplied 0.5s ease-out; }
+.row-flash-Interview { animation: flashInterview 0.5s ease-out; }
+.row-flash-Offer { animation: flashOffer 0.5s ease-out; }
+.row-flash-Rejected { animation: flashRejected 0.5s ease-out; }
+
+/* Confirmation toast */
+.toast {
+  position: fixed; right: 24px; bottom: 24px; z-index: 100;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(27,35,51,0.12); padding: 10px 16px; font-weight: 600; font-size: 0.875rem;
+  pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+}
+.toast.visible { opacity: 1; }
+
+/* Login and signup pages */
+.auth-wrap { max-width: 420px; margin: 48px auto; }
+.auth-title { font-size: 1.75rem; margin-bottom: 6px; }
+.auth-subtitle { color: var(--text-2); margin: 0 0 18px; font-size: 0.9375rem; }
+.flash-error { background: var(--rejected-bg); color: var(--rejected); border-radius: 8px; padding: 12px 14px; font-size: 0.875rem; font-weight: 500; margin-bottom: 16px; }
+.auth-link { margin-top: 18px; text-align: center; font-size: 0.875rem; color: var(--text-2); }
+.auth-link a { color: var(--accent); font-weight: 500; text-decoration: none; }
+.auth-link a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .top, .layout { grid-template-columns: 1fr; }
+  .arches { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  body { padding: 16px; }
+  .filters { flex-direction: column; }
+  .auth-wrap { margin: 24px auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .arch, .bar div, .chart .col-bar, .toast { transition: none; }
+  .row-flash-Applied, .row-flash-Interview, .row-flash-Offer, .row-flash-Rejected { animation: none; }
+}
